@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Confession Wall</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Blobs removed for brutalist style -->
+
+    <nav class="navbar">
+        <div class="logo">SecretWall</div>
+        <div id="auth-section">
+            <a href="/auth/google" class="btn btn-google" id="login-btn">
+                <span class="icon">G</span> Sign in with Google
+            </a>
+            <div id="user-info" class="hidden">
+                <span id="user-name"></span>
+                <a href="/auth/logout" class="btn btn-logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Accessing <span class="highlight">Public_Truth</span></h1>
+            <p>> Confidential information decrypted for anonymous viewing.</p>
+            <div class="search-container">
+                <span class="material-icons-round">search</span>
+                <input type="text" id="search-bar" placeholder="SEARCH_DATABASE...">
+            </div>
+            <button id="post-btn" class="btn btn-primary">Post Confession</button>
+        </header>
+
+        <section id="confessions-feed" class="feed-grid">
+            <!-- Confessions will be injected here -->
+            <div class="loader">Loading confessions...</div>
+        </section>
+    </main>
+
+    <!-- Modal for Posting -->
+    <div id="post-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <span class="close-btn">&times;</span>
+            <h2>New Confession</h2>
+            <form id="confession-form">
+                <textarea id="confession-text" placeholder="Type your confession here..." maxlength="500"
+                    required></textarea>
+                <div class="char-counter"><span id="current-chars">0</span>/500</div>
+                <div class="form-group">
+                    <label for="confession-category">System Category</label>
+                    <select id="confession-category">
+                        <option value="General">General</option>
+                        <option value="Life_Glitch">Life Glitch</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Love">Love</option>
+                        <option value="Hidden_Secret">Hidden Secret</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="secret-code">Secret Code (for editing/deleting)</label>
+                    <input type="text" id="secret-code" placeholder="Min. 4 chars" minlength="4" required>
+                </div>
+                <button type="submit" class="btn btn-primary block">Submit Anonymous Confession</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Edit/Delete Auth -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <span class="close-btn-auth">&times;</span>
+            <h2 id="auth-modal-title">Verify Secret Code</h2>
+            <form id="auth-form">
+                <p id="auth-message">Enter the secret code you used to post this confession.</p>
+                <input type="text" id="auth-secret-code" placeholder="Secret Code" required>
+                <input type="hidden" id="auth-confession-id">
+                <input type="hidden" id="auth-action"> <!-- 'edit' or 'delete' -->
+
+                <!-- Additional field for Edit -->
+                <textarea id="auth-edit-text" class="hidden" placeholder="Edit your confession..."></textarea>
+
+                <button type="submit" class="btn btn-primary block">Verify & Proceed</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
